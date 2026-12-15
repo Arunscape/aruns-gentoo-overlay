@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+
+<pkgmetadata>
+  <longdescription>
+    Grimoire is an open-source mod manager and companion tool for Valve's game
+    Deadlock, featuring GameBanana integration, mod conflict detection, VPK
+    merging, a hero locker, a crosshair designer, and autoexec/performance tools.
+  </longdescription>
+  <upstream>
+    <bugs-to>https://github.com/Slush97/grimoire/issues</bugs-to>
+    <remote-id type="github">Slush97/grimoire</remote-id>
+  </upstream>
+</pkgmetadata>

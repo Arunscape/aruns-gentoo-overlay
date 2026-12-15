@@ -11,13 +11,14 @@ MY_PV="${PV//./}"
 
 DESCRIPTION="SEGGER J-Link Software and Documentation Pack"
 HOMEPAGE="https://www.segger.com/downloads/jlink/"
-SRC_URI="https://www.segger.com/downloads/jlink/${MY_PN}_V${MY_PV}_x86_64.tgz"
+SRC_URI=""
+DL_URI="https://www.segger.com/downloads/jlink/${MY_PN}_V${MY_PV}_x86_64.tgz"
 
 LICENSE="SEGGER"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 
-RESTRICT="mirror strip bindist fetch"
+RESTRICT="mirror strip bindist network-sandbox"
 QA_PREBUILT="*"
 
 S="${WORKDIR}/${MY_PN}_V${MY_PV}_x86_64"
@@ -27,13 +28,20 @@ DEPEND="
 	virtual/udev
 "
 RDEPEND="${DEPEND}"
+BDEPEND="net-misc/curl"
 
-pkg_nofetch() {
-	einfo "Please download the J-Link software from:"
-	einfo "  ${HOMEPAGE}"
-	einfo "Place the downloaded file (${A}) into your /var/cache/distfiles directory."
-	einfo "Note: You can download it directly using curl (as root):"
-	einfo "  sudo curl -d \"accept_license_agreement=accepted\" -d \"submit=Download software\" -o /var/cache/distfiles/${A} ${SRC_URI}"
+src_unpack() {
+	local distfile="${MY_PN}_V${MY_PV}_x86_64.tgz"
+
+	einfo "Downloading ${distfile} directly from Segger..."
+	curl -s -L \
+		-d "accept_license_agreement=accepted" \
+		-d "non_emb_ctr=confirmed" \
+		-d "submit=Download software" \
+		-o "${T}/${distfile}" "${DL_URI}" || die "Failed to download J-Link"
+
+	einfo "Unpacking ${distfile}..."
+	unpack "${T}/${distfile}"
 }
 
 src_install() {
